@@ -14,6 +14,7 @@ All notable changes to this project are listed here. The format follows [Keep a 
 - The output style can be changed again, with **Style** in the Edit drop-up. The control was lost when the top row was removed.
 
 ### Changed
+- Opening and closing panels is smooth: the keyboard height glides, panels fade in, and the bottom row stays anchored. Reduce Motion turns the animation off.
 - Swift 6 language mode with complete concurrency checking.
 - Permission requests use async APIs. Leftover debug-only state files were removed.
 - Builds with Xcode 26 or later. Following the hinge needs the iOS 27.1 SDK; older SDKs fall back to width-based layouts.
