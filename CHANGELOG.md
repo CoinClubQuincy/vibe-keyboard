@@ -5,6 +5,8 @@ All notable changes to this project are listed here. The format follows [Keep a 
 ## [Unreleased]
 
 ### Added
+- Emoji keyboard with recents and eight categories.
+- Bottom row is five equal buttons: Nav, Edit, Dictate (center), Keys, Emoji. The globe key, when iOS requires one, moves into Keys and Emoji.
 - Continuous integration: tests and unsigned Debug and Release builds on every push and pull request.
 - Contributing guide, security policy and issue templates.
 

@@ -2,7 +2,7 @@
 import SwiftUI
 
 /// Debug-only: renders the keyboard in a given state over a sample note, for
-/// README screenshots. Launch with `-gallery main|edit|nav|keys|listening`.
+/// README screenshots. Launch with `-gallery main|edit|nav|keys|emoji|listening`.
 struct GalleryView: View {
     let state: String
     @StateObject private var model: KeyboardModel
@@ -15,6 +15,7 @@ struct GalleryView: View {
         case "edit": model.panel = .edit; model.status = "Copied 86 characters."
         case "nav": model.panel = .nav
         case "keys": model.panel = .keys
+        case "emoji": model.panel = .emoji
         case "listening": model.isListening = true
         default: break
         }

@@ -8,13 +8,13 @@
 A custom iOS keyboard for people who talk to their computers. It puts fast, private dictation one tap away in any app, with text cleanup that understands code and the shell, and a compact set of editing, cursor and terminal controls. The layout adapts to foldable phones, folded or open.
 
 <p align="center">
-  <img src="docs/screenshots/main.png" width="19%" alt="Keyboard rail with Edit, Dictate, Nav and Keys">
+  <img src="docs/screenshots/main.png" width="19%" alt="Bottom row: Nav, Edit, Dictate, Keys, Emoji">
   <img src="docs/screenshots/listening.png" width="19%" alt="Dictating: live words underlined in the text field, Stop button">
   <img src="docs/screenshots/edit.png" width="19%" alt="Edit drop-up: Cut, Copy, Paste, History, Copy all, Cut all, Delete word, Undo dictation">
   <img src="docs/screenshots/nav.png" width="19%" alt="Nav panel: terminal keys, arrows with Shell switch, word and line movement">
   <img src="docs/screenshots/keys.png" width="19%" alt="Full QWERTY keyboard">
 </p>
-<p align="center"><sub>Rail · Dictating · Edit · Nav · Keys</sub></p>
+<p align="center"><sub>Bottom row · Dictating · Edit · Nav · Keys</sub></p>
 
 The keyboard ships as an extension inside a small container app. The app handles permissions and setup, and can hold the microphone for the keyboard as a backup when needed.
 
@@ -44,6 +44,12 @@ The keyboard ships as an extension inside a small container app. The app handles
 
 **Keys**
 - A full QWERTY keyboard with symbols as a fallback, split under each thumb when the phone is open.
+
+**Emoji**
+- Recents plus eight categories, scrolling sideways like the system emoji keyboard.
+
+**Layout**
+- Five equal buttons along the bottom: **Nav** and **Edit** on the left, **Dictate** in the middle, **Keys** and **Emoji** on the right. On open foldables they split under each thumb in the same order.
 
 **Foldable layouts**
 - Follows the hinge when iOS reports it, and falls back to keyboard width otherwise. Folded, half-folded and unfolded each get a layout sized for the screen.
@@ -98,7 +104,7 @@ App/                     Container app
   VoiceSession             Backup microphone: heartbeat, commands, recovery after interruptions
 Keyboard/                Keyboard extension
   KeyboardViewController   Extension entry point, height, hinge updates
-  KeyboardView             SwiftUI layout: rail, Edit, Nav, Keys, Dictate control
+  KeyboardView             SwiftUI layout: bottom row, Edit, Nav, Keys, Emoji, Dictate control
   KeyboardModel            State, dictation flow, live text, editing and cursor actions
   VoiceClient              Chooses the dictation path and talks to the app session
   TextPipeline             Normalizer, clipboard store, posture rules
@@ -183,7 +189,7 @@ Release builds compile the trace out.
 Debug builds include a gallery that renders the keyboard in each state, so screenshots don't need the keyboard open in another app:
 
 ```sh
-for s in main listening edit nav keys; do
+for s in main listening edit nav keys emoji; do
   xcrun devicectl device process launch --terminate-existing --device <DEVICE_UDID> \
     <BUNDLE_ID_PREFIX>.vibecoderkeyboard -- -gallery $s
   sleep 3

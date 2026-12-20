@@ -1,7 +1,7 @@
 import UIKit
 import Combine
 
-enum Panel: Equatable { case none, clipboard, edit, nav, keys }
+enum Panel: Equatable { case none, clipboard, edit, nav, keys, emoji }
 
 @MainActor
 final class KeyboardModel: ObservableObject {
@@ -115,6 +115,7 @@ final class KeyboardModel: ObservableObject {
         case .edit: return base + 140
         case .nav: return base + 164
         case .keys: return base + 4 * 50 + 8
+        case .emoji: return base + 212
         }
     }
 
@@ -569,6 +570,16 @@ final class KeyboardModel: ObservableObject {
 
     func deleteBackward() { proxy?.deleteBackward() }
 
+
+    // MARK: Emoji
+
+    @Published private(set) var recentEmoji: [String] = UserDefaults.standard.stringArray(forKey: "emoji.recent") ?? []
+
+    func insertEmoji(_ emoji: String) {
+        proxy?.insertText(emoji)
+        recentEmoji = Array(([emoji] + recentEmoji.filter { $0 != emoji }).prefix(32))
+        UserDefaults.standard.set(recentEmoji, forKey: "emoji.recent")
+    }
 
     func insert(_ s: String) {
         guard let proxy else { return }

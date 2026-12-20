@@ -47,6 +47,8 @@ struct KeyboardView: View {
                     .frame(maxWidth: .infinity, alignment: model.isSplit ? .trailing : .center)
             case .keys:
                 if model.isSplit { SplitKeysPanel(model: model) } else { KeysPanel(model: model) }
+            case .emoji:
+                EmojiPanel(model: model)
             }
             if model.isSplit { splitRail } else { rail }
         }
@@ -59,36 +61,45 @@ struct KeyboardView: View {
         .foregroundStyle(Palette.text)
     }
 
+    /// Five equal buttons: Nav and Edit on the left, Dictate in the middle,
+    /// Keys and Emoji on the right.
     private var rail: some View {
         HStack(spacing: 5) {
-            if model.needsGlobe {
-                RailButton(icon: "globe", title: "Next") { model.nextKeyboard() }
-            }
-            RailButton(icon: "scissors", title: "Edit", on: model.panel == .edit || model.panel == .clipboard) { model.toggle(.edit) }
+            navButton
+            editButton
             DictateButton(model: model)
-            RailButton(icon: "dpad", title: "Nav", on: model.panel == .nav) { model.toggle(.nav) }
-            RailButton(icon: "keyboard", title: "Keys", on: model.panel == .keys) { model.toggle(.keys) }
+            keysButton
+            emojiButton
         }
         .frame(height: 60)
     }
 
-    /// Half-folded and unfolded: tools split to each thumb, Dictate in the middle.
+    /// Half-folded and unfolded: the same order, split under each thumb.
     private var splitRail: some View {
         let key: CGFloat = model.isWide ? 72 : 62
         return HStack(spacing: 6) {
-            HStack(spacing: 6) {
-                RailButton(icon: "scissors", title: "Edit", on: model.panel == .edit || model.panel == .clipboard) { model.toggle(.edit) }
-                    .frame(width: key)
-            }
+            navButton.frame(width: key)
+            editButton.frame(width: key)
             Spacer(minLength: 12)
             DictateButton(model: model).frame(width: key)
             Spacer(minLength: 12)
-            HStack(spacing: 6) {
-                RailButton(icon: "dpad", title: "Nav", on: model.panel == .nav) { model.toggle(.nav) }.frame(width: key)
-                RailButton(icon: "keyboard", title: "Keys", on: model.panel == .keys) { model.toggle(.keys) }.frame(width: key)
-            }
+            keysButton.frame(width: key)
+            emojiButton.frame(width: key)
         }
         .frame(height: 60)
+    }
+
+    private var navButton: some View {
+        RailButton(icon: "dpad", title: "Nav", on: model.panel == .nav) { model.toggle(.nav) }
+    }
+    private var editButton: some View {
+        RailButton(icon: "scissors", title: "Edit", on: model.panel == .edit || model.panel == .clipboard) { model.toggle(.edit) }
+    }
+    private var keysButton: some View {
+        RailButton(icon: "keyboard", title: "Keys", on: model.panel == .keys) { model.toggle(.keys) }
+    }
+    private var emojiButton: some View {
+        RailButton(icon: "face.smiling", title: "Emoji", on: model.panel == .emoji) { model.toggle(.emoji) }
     }
 }
 
@@ -113,6 +124,9 @@ struct SplitKeysPanel: View {
                     .padding(.leading, i == 1 ? keyW * 0.3 : 0)
                 }
                 HStack(spacing: 5) {
+                    if model.needsGlobe {
+                        KeyButton(systemImage: "globe", label: "Next keyboard", width: keyW) { model.nextKeyboard() }
+                    }
                     KeyButton(text: model.symbols ? "ABC" : "123", label: "Switch symbols", width: keyW * 1.3) { model.symbols.toggle() }
                     KeyButton(text: "space", label: "Space", width: keyW * 3.3) { model.insert(" ") }
                 }
@@ -392,6 +406,76 @@ struct NavPanel: View {
     }
 }
 
+/// Emoji keyboard: recents plus categories, scrolling sideways like the system one.
+struct EmojiPanel: View {
+    @ObservedObject var model: KeyboardModel
+    @State private var category = 0
+
+    private static let categories: [(icon: String, label: String, emoji: String)] = [
+        ("clock", "Recent", ""),
+        ("face.smiling", "Smileys", "😀😃😄😁😆😅😂🤣🥲☺️😊😇🙂🙃😉😌😍🥰😘😗😙😚😋😛😝😜🤪🤨🧐🤓😎🥸🤩🥳😏😒😞😔😟😕🙁☹️😣😖😫😩🥺😢😭😤😠😡🤬🤯😳🥵🥶😱😨😰😥😓🤗🤔🫡🤭🫢🤫🤥😶😐😑😬🙄😯😦😧😮😲🥱😴🤤😪😵🤐🥴🤢🤮🤧😷🤒🤕🤑🤠😈👿👻💀☠️👽🤖💩😺😸😹😻😼😽🙀😿😾"),
+        ("hand.wave", "People", "👋🤚🖐️✋🖖👌🤌🤏✌️🤞🫰🤟🤘🤙👈👉👆🖕👇☝️🫵👍👎✊👊🤛🤜👏🙌🫶👐🤲🤝🙏✍️💅🤳💪🦾🧠🫀🫁🦷🦴👀👁️👅👄🫦👶🧒👦👧🧑👱👨🧔👩🧓👴👵🙋🙌🤷🤦🙇💁🙆🙅🧑‍💻👩‍💻👨‍💻🧑‍🚀🧑‍🍳🧑‍🎨🧑‍🔧🦸🦹🧙🧚🧛🧜🧝🧞🧟"),
+        ("heart", "Hearts", "❤️🧡💛💚💙💜🖤🤍🤎💔❤️‍🔥❤️‍🩹❣️💕💞💓💗💖💘💝💟💯✨⭐🌟💫⚡🔥💥☄️🎉🎊🎈🎁🏆🥇🥈🥉🏅🎖️"),
+        ("pawprint", "Nature", "🐶🐱🐭🐹🐰🦊🐻🐼🐻‍❄️🐨🐯🦁🐮🐷🐸🐵🙈🙉🙊🐔🐧🐦🐤🦆🦅🦉🦇🐺🐗🐴🦄🐝🪲🐛🦋🐌🐞🐜🪰🐢🐍🦎🐙🦑🦐🦞🦀🐡🐠🐟🐬🐳🐋🦈🐊🐅🐆🦓🦍🐘🦛🦏🐪🦒🦘🌵🎄🌲🌳🌴🌱🌿☘️🍀🍃🍂🍁🍄🌾💐🌷🌹🥀🌺🌸🌼🌻🌞🌝🌛🌚🌍🌎🌏🌙⭐☀️⛅☁️🌧️⛈️🌩️❄️☃️🌈🌊"),
+        ("fork.knife", "Food", "🍏🍎🍐🍊🍋🍌🍉🍇🍓🫐🍈🍒🍑🥭🍍🥥🥝🍅🍆🥑🥦🥬🥒🌶️🫑🌽🥕🧄🧅🥔🍠🥐🥯🍞🥖🥨🧀🥚🍳🧈🥞🧇🥓🥩🍗🍖🌭🍔🍟🍕🥪🌮🌯🥗🍝🍜🍲🍛🍣🍱🥟🍤🍙🍚🍘🍥🥮🍢🍡🍧🍨🍦🥧🧁🍰🎂🍮🍭🍬🍫🍿🍩🍪🌰🥜🍯☕🍵🧃🥤🧋🍺🍻🥂🍷🥃🍸🍹🍾🧊"),
+        ("sportscourt", "Activity", "⚽🏀🏈⚾🥎🎾🏐🏉🥏🎱🏓🏸🏒🏑🥍🏏⛳🏹🎣🥊🥋🛹🛼⛸️🥌🎿⛷️🏂🏋️🤸⛹️🤺🏌️🏇🧘🏄🏊🚴🚵🎮🕹️🎲♟️🎯🎳🎰🧩🎨🎬🎤🎧🎼🎹🥁🎷🎺🎸🪕🎻"),
+        ("lightbulb", "Objects", "⌚📱💻⌨️🖥️🖨️🖱️💾💿📷📸📹🎥📞☎️📺📻🎙️⏱️⏰🔋🔌💡🔦🕯️🧯💸💵💰💳💎⚖️🧰🔧🔨⚒️🛠️⛏️🔩⚙️🧱🔫💣🔪🗡️🛡️🔮🧿💊💉🧬🦠🧪🌡️🧹🧺🧻🚽🛁🔑🗝️🚪🛋️🛏️🧸🎁📦📫📮📝📁📂📅📆📇📈📉📊📋📌📍📎🖇️📏📐✂️🗃️🗄️🗑️🔒🔓🔐🔏🚗🚕🚙🚌🏎️🚓🚑🚒🚚🚜🛵🏍️🚲🛴✈️🚀🛸🚁⛵🚤🚢🏠🏢🏰🗽🗼"),
+        ("number", "Symbols", "✅☑️✔️❌❎➕➖➗✖️♾️‼️⁉️❓❔❕❗〰️💲⚠️🚫⛔📛🔞🚸♻️✳️❇️🔆🔅〽️🔱⚜️🔰⭕🟢🟡🟠🔴🟣🔵⚪⚫🟤🔺🔻🔸🔹🔶🔷🔳🔲▪️▫️◾◽◼️◻️🟥🟧🟨🟩🟦🟪⬛⬜🟫🔈🔇🔉🔊🔔🔕📣📢💬💭🗯️♠️♣️♥️♦️🃏🎴🀄🕐🕑🕒➡️⬅️⬆️⬇️↗️↘️↙️↖️↕️↔️🔄🔃🔀🔁🔂▶️⏸️⏹️⏺️⏭️⏮️⏩⏪🔼🔽#️⃣*️⃣0️⃣1️⃣2️⃣3️⃣4️⃣5️⃣6️⃣7️⃣8️⃣9️⃣🔟🆗🆕🆓🆒🆙🆘"),
+    ]
+
+    private var items: [String] {
+        category == 0 ? model.recentEmoji : Self.categories[category].emoji.map(String.init)
+    }
+
+    var body: some View {
+        VStack(spacing: 6) {
+            Group {
+                if items.isEmpty {
+                    Text("Emoji you use show up here.")
+                        .font(.system(size: 13))
+                        .foregroundStyle(Palette.muted)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                } else {
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        LazyHGrid(rows: Array(repeating: GridItem(.fixed(38), spacing: 4), count: 4), spacing: 2) {
+                            ForEach(Array(items.enumerated()), id: \.offset) { _, emoji in
+                                Button { model.insertEmoji(emoji) } label: {
+                                    Text(emoji).font(.system(size: 28)).frame(width: 42, height: 38)
+                                }
+                                .buttonStyle(PressStyle())
+                                .accessibilityLabel(emoji)
+                            }
+                        }
+                        .padding(.horizontal, 2)
+                    }
+                    .id(category)   // start each category at the beginning
+                }
+            }
+            .frame(height: 4 * 38 + 3 * 4)
+            HStack(spacing: 4) {
+                if model.needsGlobe {
+                    KeyButton(systemImage: "globe", label: "Next keyboard", width: 40) { model.nextKeyboard() }
+                }
+                ForEach(Self.categories.indices, id: \.self) { i in
+                    Button { category = i } label: {
+                        Image(systemName: Self.categories[i].icon)
+                            .font(.system(size: 15, weight: .medium))
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            .foregroundStyle(category == i ? Palette.accent : Palette.muted)
+                            .background(category == i ? Palette.keyDown : .clear, in: RoundedRectangle(cornerRadius: 8))
+                    }
+                    .buttonStyle(PressStyle())
+                    .accessibilityLabel(Self.categories[i].label)
+                }
+                RepeatKey(systemImage: "delete.left", label: "Delete", width: 46) { model.deleteBackward() }
+            }
+            .frame(height: 34)
+        }
+        .frame(height: 204)
+        .onAppear { if model.recentEmoji.isEmpty { category = 1 } }
+    }
+}
+
 struct KeysPanel: View {
     @ObservedObject var model: KeyboardModel
 
@@ -419,6 +503,9 @@ struct KeysPanel: View {
                 .padding(.horizontal, i == 1 && !model.symbols ? 16 : 0)
             }
             HStack(spacing: 5) {
+                if model.needsGlobe {
+                    KeyButton(systemImage: "globe", label: "Next keyboard", width: 44) { model.nextKeyboard() }
+                }
                 KeyButton(text: model.symbols ? "ABC" : "123", label: "Switch symbols", width: 52) { model.symbols.toggle() }
                 KeyButton(text: "space", label: "Space") { model.insert(" ") }
                 KeyButton(text: ".", label: "Period", width: 44) { model.insert(".") }
