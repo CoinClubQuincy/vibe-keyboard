@@ -41,7 +41,7 @@ targets:
             CFBundleURLSchemes: [vibecoder]
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
-        NSMicrophoneUsageDescription: "The microphone is used while you dictate, and for the optional backup microphone that the keyboard can use."
+        NSMicrophoneUsageDescription: "The microphone is used while you dictate with the Vibe Coder keyboard."
         NSSpeechRecognitionUsageDescription: Your speech is turned into text for the field you are typing in.
     settings:
       base:
@@ -65,7 +65,7 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         VibeAppGroup: group.$(BUNDLE_ID_PREFIX).vibecoderkeyboard
-        NSMicrophoneUsageDescription: "The microphone is used while you dictate, and for the optional backup microphone that the keyboard can use."
+        NSMicrophoneUsageDescription: "The microphone is used while you dictate with the Vibe Coder keyboard."
         NSSpeechRecognitionUsageDescription: Your speech is turned into text for the field you are typing in.
         NSExtension:
           NSExtensionPointIdentifier: com.apple.keyboard-service

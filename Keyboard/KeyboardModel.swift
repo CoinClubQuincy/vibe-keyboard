@@ -224,6 +224,14 @@ final class KeyboardModel: ObservableObject {
             openApp("setup")
             return
         }
+        guard VoiceLink.ready else {
+            // The app's microphone is off: open the app to turn it on. It comes straight
+            // back here and dictation starts by itself.
+            status = "Turning on the microphone…"
+            VoiceLink.trace("mic off: opening the app")
+            openApp()
+            return
+        }
         beginSegment()
         do {
             try dictation.start(

@@ -39,7 +39,7 @@
 		<string>$(PRODUCT_MODULE_NAME).KeyboardViewController</string>
 	</dict>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>The microphone is used while you dictate, and for the optional backup microphone that the keyboard can use.</string>
+	<string>The microphone is used while you dictate with the Vibe Coder keyboard.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>Your speech is turned into text for the field you are typing in.</string>
 	<key>VibeAppGroup</key>

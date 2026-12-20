@@ -14,6 +14,7 @@ All notable changes to this project are listed here. The format follows [Keep a 
 - The output style can be changed again, with **Style** in the Edit drop-up. The control was lost when the top row was removed.
 
 ### Changed
+- If the microphone is off, Dictate opens the app to turn it on, returns to your app, and starts dictating.
 - Opening and closing panels is smooth: the keyboard height glides, panels fade in, and the bottom row stays anchored. Reduce Motion turns the animation off.
 - Swift 6 language mode with complete concurrency checking.
 - Permission requests use async APIs. Leftover debug-only state files were removed.

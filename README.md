@@ -58,11 +58,10 @@ The keyboard ships as an extension inside a small container app. The app handles
 
 ## How dictation works
 
-iOS lets a keyboard use the microphone only with **Allow Full Access** turned on and microphone and speech permission granted. Dictation tries three paths in order:
+iOS lets a keyboard use the microphone only with **Allow Full Access** turned on and microphone and speech permission granted. The container app holds the microphone for the keyboard:
 
-1. **App already holding the mic.** If the backup microphone in the container app is on, the keyboard sends it a start command over the shared app group and streams back the transcript.
-2. **In-keyboard engine.** Otherwise the keyboard records and transcribes inside the extension itself.
-3. **Hand-off.** If the keyboard can't record (for example, permission hasn't been granted yet), Dictate opens the container app through `vibecoder://dictate`. The app requests permission or turns its microphone on, then returns to the app you were typing in. If it can't tell which app that was, it asks you to tap the system's ◀ back button.
+1. **Microphone on.** The keyboard sends the app a start command over the shared app group and streams back the transcript.
+2. **Microphone off.** Tapping Dictate opens the app through `vibecoder://dictate`. The app asks for permission if needed, turns its microphone on, and returns to the app you were typing in, where dictation starts by itself. If it can't tell which app that was, it asks you to tap the system's ◀ back button.
 
 Without Full Access, the Dictate button reads **Full Access**, and tapping it opens the setting.
 
@@ -80,15 +79,15 @@ Speech recognition uses Apple's Speech framework (US English) and runs on the de
 
 Reinstalling a development build can turn Full Access off. If the Dictate button reads **Full Access**, turn it back on.
 
-### Backup microphone (optional)
+### Microphone
 
-If in-keyboard recording isn't available, the app can hold the microphone for the keyboard. Turn it on in section 3 of the app. With **Keep mic on**, it stays on until you turn it off and comes back after calls and Siri. Otherwise it turns off after 10 minutes. While it's on, iOS shows the orange microphone indicator.
+The app holds the microphone for the keyboard. Dictate turns it on for you, or turn it on in section 3 of the app. With **Keep mic on**, it stays on until you turn it off and comes back after calls and Siri. Otherwise it turns off after 10 minutes. While it's on, iOS shows the orange microphone indicator.
 
 ---
 
 ## Privacy
 
-- **No recordings.** Audio isn't saved. While the backup microphone is on and you aren't dictating, audio is discarded as it arrives.
+- **No recordings.** Audio isn't saved. While the microphone is on and you aren't dictating, audio is discarded as it arrives.
 - **Speech.** Audio goes to speech recognition only between Start and Stop, on the device when supported. Otherwise Apple Speech may process it on Apple's servers.
 - **Local only.** The keyboard and app share commands, transcripts and your word list through a private app group on the phone. Transcript files are deleted shortly after use. Clipboard history stays on the phone.
 - **No network.** The keyboard has no network code and sends nothing elsewhere.
@@ -101,7 +100,7 @@ If in-keyboard recording isn't available, the app can hold the microphone for th
 Config/                  Base.xcconfig (placeholders) and your gitignored Local.xcconfig
 App/                     Container app
   VibeCoderKeyboardApp     Setup screen, permissions, vibecoder:// links, return to the host app
-  VoiceSession             Backup microphone: heartbeat, commands, recovery after interruptions
+  VoiceSession             App microphone: heartbeat, commands, recovery after interruptions
 Keyboard/                Keyboard extension
   KeyboardViewController   Extension entry point, height, hinge updates
   KeyboardView             SwiftUI layout: bottom row, Edit, Nav, Keys, Emoji, Dictate control

@@ -54,7 +54,7 @@ struct SetupView: View {
                     Button("Allow microphone and speech") { requestPermissions() }
                         .disabled(mic == .granted && speech == .authorized)
                 }
-                Section("3 · Backup microphone (optional)") {
+                Section("3 · Microphone") {
                     Toggle("Keep mic on", isOn: $session.keepOn)
                     Button(session.ready ? "Turn microphone off"
                                : (session.keepOn ? "Turn microphone on" : "Turn on for 10 minutes"),
