@@ -4,6 +4,8 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-20
+
 ### Added
 - Emoji keyboard with recents and eight categories.
 - Bottom row is five equal buttons: Nav, Edit, Dictate (center), Keys, Emoji. A slim full-width globe bar above the row switches to the next keyboard.
@@ -11,7 +13,6 @@ All notable changes to this project are listed here. The format follows [Keep a 
 - Contributing guide, security policy and issue templates.
 
 ### Fixed
-- The app no longer crashes when the microphone turns on. Audio and speech callbacks run off the main thread and are now marked for Swift 6.
 - Dictate no longer crashes the keyboard when it opens the app to turn the microphone on.
 - The output style can be changed again, with **Style** in the Edit drop-up. The control was lost when the top row was removed.
 
@@ -37,5 +38,6 @@ All notable changes to this project are listed here. The format follows [Keep a 
 ### Changed
 - Signing identity moved to a gitignored `Config/Local.xcconfig`, so the repository is a clean template.
 
-[Unreleased]: https://github.com/CoinClubQuincy/vibe-coder-keyboard/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/CoinClubQuincy/vibe-coder-keyboard/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/CoinClubQuincy/vibe-coder-keyboard/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/CoinClubQuincy/vibe-coder-keyboard/releases/tag/v1.0.1

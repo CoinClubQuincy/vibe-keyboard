@@ -8,13 +8,14 @@
 A custom iOS keyboard for people who talk to their computers. It puts fast, private dictation one tap away in any app, with text cleanup that understands code and the shell, and a compact set of editing, cursor and terminal controls. The layout adapts to foldable phones, folded or open.
 
 <p align="center">
-  <img src="docs/screenshots/main.png" width="19%" alt="Bottom row: Nav, Edit, Dictate, Keys, Emoji">
-  <img src="docs/screenshots/listening.png" width="19%" alt="Dictating: live words underlined in the text field, Stop button">
-  <img src="docs/screenshots/edit.png" width="19%" alt="Edit drop-up: Cut, Copy, Paste, History, Copy all, Cut all, Delete word, Undo dictation">
-  <img src="docs/screenshots/nav.png" width="19%" alt="Nav panel: terminal keys, arrows with Shell switch, word and line movement">
-  <img src="docs/screenshots/keys.png" width="19%" alt="Full QWERTY keyboard">
+  <img src="docs/screenshots/main.png" width="16%" alt="Bottom row: Nav, Edit, Dictate, Keys, Emoji">
+  <img src="docs/screenshots/listening.png" width="16%" alt="Dictating: live words underlined in the text field, Stop button">
+  <img src="docs/screenshots/edit.png" width="16%" alt="Edit drop-up: Cut, Copy, Paste, History, Copy all, Cut all, Delete word, Undo dictation">
+  <img src="docs/screenshots/nav.png" width="16%" alt="Nav panel: terminal keys, arrows with Shell switch, word and line movement">
+  <img src="docs/screenshots/keys.png" width="16%" alt="Full QWERTY keyboard">
+  <img src="docs/screenshots/emoji.png" width="16%" alt="Emoji keyboard with recents and categories">
 </p>
-<p align="center"><sub>Bottom row · Dictating · Edit · Nav · Keys</sub></p>
+<p align="center"><sub>Bottom row · Dictating · Edit · Nav · Keys · Emoji</sub></p>
 
 The keyboard ships as an extension inside a small container app. The app handles permissions and setup, and can hold the microphone for the keyboard as a backup when needed.
 
