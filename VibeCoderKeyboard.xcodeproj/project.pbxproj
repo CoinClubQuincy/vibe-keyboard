@@ -1,0 +1,507 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 54;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		007CAF3AF1BC24A33A56D749 /* DictationEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB8088FAB925C1F592D4702A /* DictationEngine.swift */; };
+		1E9CA165E34A1FD93DA03DA7 /* VibeCoderKeyboardApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4707A30E362C6A51D24247ED /* VibeCoderKeyboardApp.swift */; };
+		1F30F7A6FE520CE6DCBAD270 /* AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC2D59A9B455D3CEAAEB1A2A /* AppGroup.swift */; };
+		34238D3AD97977208F8AD91C /* GalleryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77B2D91A8D3A052A2D4310E5 /* GalleryView.swift */; };
+		35E5C6F9FC6EBA4217DBC78B /* VoiceLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE256E0F2C9D945DBACBACEF /* VoiceLink.swift */; };
+		3D073AADC28E099B345ED1FC /* TextPipeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 199073FE68E53711C79B261A /* TextPipeline.swift */; };
+		3F5A854CCB4D2D3678913DBB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 69643090F2E3F905A70C0268 /* Assets.xcassets */; };
+		3FA02C35136FB61C64F91378 /* VoiceClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 765DE7C935955B2B854421E0 /* VoiceClient.swift */; };
+		63E1ED5D8B0A1E717B8ACCE4 /* VoiceClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 765DE7C935955B2B854421E0 /* VoiceClient.swift */; };
+		63ED4950548C533D8FE9C04F /* KeyboardModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF50E4E13AB1734F43675283 /* KeyboardModel.swift */; };
+		671D24E3E4E3AA30EDCE53BC /* DictationEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB8088FAB925C1F592D4702A /* DictationEngine.swift */; };
+		68C8675F37C635364D89E157 /* AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC2D59A9B455D3CEAAEB1A2A /* AppGroup.swift */; };
+		6A5906E808FBA8BA3A9BF77F /* KeyboardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 009798050F7AD919D0CD802F /* KeyboardViewController.swift */; };
+		6B7C97EC10527AB02CA73034 /* KeyboardModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF50E4E13AB1734F43675283 /* KeyboardModel.swift */; };
+		6C5D5E5206BBFA445B3F75B5 /* KeyboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5A1196834405E6D8E2BF4B6 /* KeyboardView.swift */; };
+		6FF16BD5534C015B0304AF6A /* TextPipeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 199073FE68E53711C79B261A /* TextPipeline.swift */; };
+		7EFFCBA5FF4EE46A4F366BE5 /* Vocabulary.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECCA1CFCD33BAF690EF5EA2A /* Vocabulary.swift */; };
+		8667F19C9D84EE07E90E22FA /* KeyboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5A1196834405E6D8E2BF4B6 /* KeyboardView.swift */; };
+		AC5F59E740E971460CD02156 /* VoiceSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 636F74606F0D9EB3DFB2BE63 /* VoiceSession.swift */; };
+		CB0CA58F8D6DB52516832456 /* VibeKeys.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C633C832EC3C57ACD5A627E3 /* VibeKeys.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		CD87FC88C932FD7EE41D74EC /* Vocabulary.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECCA1CFCD33BAF690EF5EA2A /* Vocabulary.swift */; };
+		EE2BF8CB993124A0A98BCC53 /* VoiceLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE256E0F2C9D945DBACBACEF /* VoiceLink.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		179105A73F5B0EE4327029DF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E57DA882A7D6BA7BCB084F42 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F2E966A63B1C0606AA10DC48;
+			remoteInfo = VibeKeys;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		C75A6A752CDFF5A78860C055 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				CB0CA58F8D6DB52516832456 /* VibeKeys.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		009798050F7AD919D0CD802F /* KeyboardViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardViewController.swift; sourceTree = "<group>"; };
+		199073FE68E53711C79B261A /* TextPipeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextPipeline.swift; sourceTree = "<group>"; };
+		4707A30E362C6A51D24247ED /* VibeCoderKeyboardApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VibeCoderKeyboardApp.swift; sourceTree = "<group>"; };
+		572E251AA48A902DD4657447 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		636F74606F0D9EB3DFB2BE63 /* VoiceSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceSession.swift; sourceTree = "<group>"; };
+		69643090F2E3F905A70C0268 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		765DE7C935955B2B854421E0 /* VoiceClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceClient.swift; sourceTree = "<group>"; };
+		77B2D91A8D3A052A2D4310E5 /* GalleryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryView.swift; sourceTree = "<group>"; };
+		93EB32157107FA828C3F5ADE /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
+		A47AC8EAFB56978BB7B780DE /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		B5A1196834405E6D8E2BF4B6 /* KeyboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardView.swift; sourceTree = "<group>"; };
+		BB8088FAB925C1F592D4702A /* DictationEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DictationEngine.swift; sourceTree = "<group>"; };
+		BB830A1A5FF037CE68CDDEAE /* Vibe.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Vibe.entitlements; sourceTree = "<group>"; };
+		BC2D59A9B455D3CEAAEB1A2A /* AppGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppGroup.swift; sourceTree = "<group>"; };
+		C633C832EC3C57ACD5A627E3 /* VibeKeys.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = VibeKeys.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		CCAB8EFA521A5034A2DCB60B /* VibeCoderKeyboard.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = VibeCoderKeyboard.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CE256E0F2C9D945DBACBACEF /* VoiceLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceLink.swift; sourceTree = "<group>"; };
+		CF50E4E13AB1734F43675283 /* KeyboardModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardModel.swift; sourceTree = "<group>"; };
+		DB98EA99CD943D9BB051B717 /* Vibe.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Vibe.entitlements; sourceTree = "<group>"; };
+		ECCA1CFCD33BAF690EF5EA2A /* Vocabulary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Vocabulary.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		196838D816E7445572374F7F /* App */ = {
+			isa = PBXGroup;
+			children = (
+				69643090F2E3F905A70C0268 /* Assets.xcassets */,
+				77B2D91A8D3A052A2D4310E5 /* GalleryView.swift */,
+				A47AC8EAFB56978BB7B780DE /* Info.plist */,
+				BB830A1A5FF037CE68CDDEAE /* Vibe.entitlements */,
+				4707A30E362C6A51D24247ED /* VibeCoderKeyboardApp.swift */,
+				636F74606F0D9EB3DFB2BE63 /* VoiceSession.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		31EC11313DEB564CB2585395 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				CCAB8EFA521A5034A2DCB60B /* VibeCoderKeyboard.app */,
+				C633C832EC3C57ACD5A627E3 /* VibeKeys.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		8154AE0289D89C7E5F3F663C /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				93EB32157107FA828C3F5ADE /* Base.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		82612E4DDFEC0F35A9B28434 = {
+			isa = PBXGroup;
+			children = (
+				196838D816E7445572374F7F /* App */,
+				8154AE0289D89C7E5F3F663C /* Config */,
+				F7B1A4004C1CA87A4EEB3E34 /* Keyboard */,
+				F264396DE77B1AD105DAAFC8 /* Shared */,
+				31EC11313DEB564CB2585395 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		F264396DE77B1AD105DAAFC8 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				BC2D59A9B455D3CEAAEB1A2A /* AppGroup.swift */,
+				BB8088FAB925C1F592D4702A /* DictationEngine.swift */,
+				ECCA1CFCD33BAF690EF5EA2A /* Vocabulary.swift */,
+				CE256E0F2C9D945DBACBACEF /* VoiceLink.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		F7B1A4004C1CA87A4EEB3E34 /* Keyboard */ = {
+			isa = PBXGroup;
+			children = (
+				572E251AA48A902DD4657447 /* Info.plist */,
+				CF50E4E13AB1734F43675283 /* KeyboardModel.swift */,
+				B5A1196834405E6D8E2BF4B6 /* KeyboardView.swift */,
+				009798050F7AD919D0CD802F /* KeyboardViewController.swift */,
+				199073FE68E53711C79B261A /* TextPipeline.swift */,
+				DB98EA99CD943D9BB051B717 /* Vibe.entitlements */,
+				765DE7C935955B2B854421E0 /* VoiceClient.swift */,
+			);
+			path = Keyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		00A41C1FF873DEC88A376C9F /* VibeCoderKeyboard */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0D24560013ED00D87E013DE3 /* Build configuration list for PBXNativeTarget "VibeCoderKeyboard" */;
+			buildPhases = (
+				2AF6614FE31D0598C3455C59 /* Sources */,
+				9AB7C14C871D01927D1D0E87 /* Resources */,
+				C75A6A752CDFF5A78860C055 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				84A591B57C9FD93B5E6CE356 /* PBXTargetDependency */,
+			);
+			name = VibeCoderKeyboard;
+			productName = VibeCoderKeyboard;
+			productReference = CCAB8EFA521A5034A2DCB60B /* VibeCoderKeyboard.app */;
+			productType = "com.apple.product-type.application";
+		};
+		F2E966A63B1C0606AA10DC48 /* VibeKeys */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5EEAFEC5D457B9FC6A410979 /* Build configuration list for PBXNativeTarget "VibeKeys" */;
+			buildPhases = (
+				8AF69AA0358AF2A2D0DCB58E /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = VibeKeys;
+			productName = VibeKeys;
+			productReference = C633C832EC3C57ACD5A627E3 /* VibeKeys.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E57DA882A7D6BA7BCB084F42 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					00A41C1FF873DEC88A376C9F = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					F2E966A63B1C0606AA10DC48 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = FDB01D29B2C1BCEC5E2D493C /* Build configuration list for PBXProject "VibeCoderKeyboard" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 82612E4DDFEC0F35A9B28434;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				00A41C1FF873DEC88A376C9F /* VibeCoderKeyboard */,
+				F2E966A63B1C0606AA10DC48 /* VibeKeys */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		9AB7C14C871D01927D1D0E87 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3F5A854CCB4D2D3678913DBB /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2AF6614FE31D0598C3455C59 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1F30F7A6FE520CE6DCBAD270 /* AppGroup.swift in Sources */,
+				671D24E3E4E3AA30EDCE53BC /* DictationEngine.swift in Sources */,
+				34238D3AD97977208F8AD91C /* GalleryView.swift in Sources */,
+				6B7C97EC10527AB02CA73034 /* KeyboardModel.swift in Sources */,
+				6C5D5E5206BBFA445B3F75B5 /* KeyboardView.swift in Sources */,
+				3D073AADC28E099B345ED1FC /* TextPipeline.swift in Sources */,
+				1E9CA165E34A1FD93DA03DA7 /* VibeCoderKeyboardApp.swift in Sources */,
+				7EFFCBA5FF4EE46A4F366BE5 /* Vocabulary.swift in Sources */,
+				3FA02C35136FB61C64F91378 /* VoiceClient.swift in Sources */,
+				35E5C6F9FC6EBA4217DBC78B /* VoiceLink.swift in Sources */,
+				AC5F59E740E971460CD02156 /* VoiceSession.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8AF69AA0358AF2A2D0DCB58E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				68C8675F37C635364D89E157 /* AppGroup.swift in Sources */,
+				007CAF3AF1BC24A33A56D749 /* DictationEngine.swift in Sources */,
+				63ED4950548C533D8FE9C04F /* KeyboardModel.swift in Sources */,
+				8667F19C9D84EE07E90E22FA /* KeyboardView.swift in Sources */,
+				6A5906E808FBA8BA3A9BF77F /* KeyboardViewController.swift in Sources */,
+				6FF16BD5534C015B0304AF6A /* TextPipeline.swift in Sources */,
+				CD87FC88C932FD7EE41D74EC /* Vocabulary.swift in Sources */,
+				63E1ED5D8B0A1E717B8ACCE4 /* VoiceClient.swift in Sources */,
+				EE2BF8CB993124A0A98BCC53 /* VoiceLink.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		84A591B57C9FD93B5E6CE356 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F2E966A63B1C0606AA10DC48 /* VibeKeys */;
+			targetProxy = 179105A73F5B0EE4327029DF /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1C1BEDB5F2207E62B327BA3E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 93EB32157107FA828C3F5ADE /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		2601DE8B4C0B9550A523F2FB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Keyboard/Vibe.entitlements;
+				INFOPLIST_FILE = Keyboard/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).vibecoderkeyboard.keys";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		3D1F849BC40B0E6BEE12C40A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/Vibe.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).vibecoderkeyboard";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C94AF8519645F3C69BA3C332 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Keyboard/Vibe.entitlements;
+				INFOPLIST_FILE = Keyboard/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).vibecoderkeyboard.keys";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		CEC83240068D3E334EE078C2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 93EB32157107FA828C3F5ADE /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		FCD8BD2AD9AC1B228DF1DBE6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/Vibe.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				EXCLUDED_SOURCE_FILE_NAMES = "KeyboardView.swift KeyboardModel.swift TextPipeline.swift VoiceClient.swift";
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).vibecoderkeyboard";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0D24560013ED00D87E013DE3 /* Build configuration list for PBXNativeTarget "VibeCoderKeyboard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3D1F849BC40B0E6BEE12C40A /* Debug */,
+				FCD8BD2AD9AC1B228DF1DBE6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5EEAFEC5D457B9FC6A410979 /* Build configuration list for PBXNativeTarget "VibeKeys" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2601DE8B4C0B9550A523F2FB /* Debug */,
+				C94AF8519645F3C69BA3C332 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FDB01D29B2C1BCEC5E2D493C /* Build configuration list for PBXProject "VibeCoderKeyboard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1C1BEDB5F2207E62B327BA3E /* Debug */,
+				CEC83240068D3E334EE078C2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = E57DA882A7D6BA7BCB084F42 /* Project object */;
+}

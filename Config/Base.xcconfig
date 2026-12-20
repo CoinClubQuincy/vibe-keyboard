@@ -1,0 +1,9 @@
+// Signing and identifiers for your own build.
+//
+// Don't edit this file. Copy Config/Local.xcconfig.example to
+// Config/Local.xcconfig (gitignored) and set your values there.
+
+DEVELOPMENT_TEAM =
+BUNDLE_ID_PREFIX = com.example
+
+#include? "Local.xcconfig"

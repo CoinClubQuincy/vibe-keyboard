@@ -1,0 +1,76 @@
+name: VibeCoderKeyboard
+options:
+  deploymentTarget:
+    iOS: "26.0"
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
+settings:
+  base:
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  VibeCoderKeyboard:
+    type: application
+    platform: iOS
+    sources:
+      - App
+      - Shared
+      # Debug-only screenshot gallery renders the keyboard UI inside the app.
+      - path: Keyboard
+        excludes: ["Info.plist", "Vibe.entitlements", "KeyboardViewController.swift"]
+    dependencies:
+      - target: VibeKeys
+    entitlements:
+      path: App/Vibe.entitlements
+      properties:
+        com.apple.security.application-groups: ["group.$(BUNDLE_ID_PREFIX).vibecoderkeyboard"]
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Vibe Coder Keyboard
+        VibeAppGroup: group.$(BUNDLE_ID_PREFIX).vibecoderkeyboard
+        UIBackgroundModes: [audio]
+        CFBundleURLTypes:
+          - CFBundleURLName: $(PRODUCT_BUNDLE_IDENTIFIER)
+            CFBundleURLSchemes: [vibecoder]
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        NSMicrophoneUsageDescription: Enable the microphone for dictation, including a timed background session while using the keyboard.
+        NSSpeechRecognitionUsageDescription: Your speech is turned into text for the field you are typing in.
+    settings:
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_ID_PREFIX).vibecoderkeyboard
+      configs:
+        Release:
+          EXCLUDED_SOURCE_FILE_NAMES: "KeyboardView.swift KeyboardModel.swift TextPipeline.swift VoiceClient.swift"
+  VibeKeys:
+    type: app-extension
+    platform: iOS
+    sources: [Keyboard, Shared]
+    entitlements:
+      path: Keyboard/Vibe.entitlements
+      properties:
+        com.apple.security.application-groups: ["group.$(BUNDLE_ID_PREFIX).vibecoderkeyboard"]
+    info:
+      path: Keyboard/Info.plist
+      properties:
+        CFBundleDisplayName: Vibe Coder
+        VibeAppGroup: group.$(BUNDLE_ID_PREFIX).vibecoderkeyboard
+        NSMicrophoneUsageDescription: Enable the microphone for dictation, including a timed background session while using the keyboard.
+        NSSpeechRecognitionUsageDescription: Your speech is turned into text for the field you are typing in.
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.keyboard-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).KeyboardViewController
+          NSExtensionAttributes:
+            IsASCIICapable: false
+            PrefersRightToLeft: false
+            PrimaryLanguage: en-US
+            RequestsOpenAccess: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_ID_PREFIX).vibecoderkeyboard.keys
