@@ -49,7 +49,7 @@ The keyboard ships as an extension inside a small container app. The app handles
 - Recents plus eight categories, scrolling sideways like the system emoji keyboard.
 
 **Layout**
-- Five equal buttons along the bottom: **Nav** and **Edit** on the left, **Dictate** in the middle, **Keys** and **Emoji** on the right. On open foldables they split under each thumb in the same order. A slim globe bar above Dictate switches to the next keyboard.
+- Five equal buttons along the bottom: **Nav** and **Edit** on the left, **Dictate** in the middle, **Keys** and **Emoji** on the right. On open foldables they split under each thumb in the same order. A slim full-width globe bar above the row switches to the next keyboard.
 
 **Foldable layouts**
 - Follows the hinge when iOS reports it, and falls back to keyboard width otherwise. Folded, half-folded and unfolded each get a layout sized for the screen.

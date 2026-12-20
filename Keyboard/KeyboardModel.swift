@@ -108,7 +108,7 @@ final class KeyboardModel: ObservableObject {
     }
 
     var preferredHeight: CGFloat {
-        let base: CGFloat = 100
+        let base: CGFloat = 104
         switch panel {
         case .none: return base
         case .clipboard: return base + (isWide ? 124 : 96)

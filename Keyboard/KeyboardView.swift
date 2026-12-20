@@ -54,6 +54,7 @@ struct KeyboardView: View {
             }
             }
             .transition(.opacity)
+            NextKeyboardBar(model: model)
             if model.isSplit { splitRail } else { rail }
         }
         .padding(.horizontal, 6)
@@ -76,7 +77,7 @@ struct KeyboardView: View {
             keysButton
             emojiButton
         }
-        .frame(height: 82)
+        .frame(height: 60)
     }
 
     /// Half-folded and unfolded: the same order, split under each thumb.
@@ -91,7 +92,7 @@ struct KeyboardView: View {
             keysButton.frame(width: key)
             emojiButton.frame(width: key)
         }
-        .frame(height: 82)
+        .frame(height: 60)
     }
 
     private var navButton: some View {
@@ -168,25 +169,30 @@ struct SplitKeysPanel: View {
 
 // MARK: - Dictate: tap to toggle, hold for push-to-talk
 
-/// Dictate, with a slim "next keyboard" bar above it.
 struct DictateButton: View {
     @ObservedObject var model: KeyboardModel
     var body: some View {
-        VStack(spacing: 4) {
-            Button { model.nextKeyboard() } label: {
-                Image(systemName: "globe")
-                    .font(.system(size: 11, weight: .semibold))
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .foregroundStyle(Palette.muted)
-                    .background(Palette.key, in: Capsule())
-            }
-            .buttonStyle(PressStyle())
-            .frame(height: 18)
-            .accessibilityLabel("Next keyboard")
-            MicControl(model: model)
-                .frame(maxWidth: .infinity)
-                .frame(height: 60)
+        MicControl(model: model)
+            .frame(maxWidth: .infinity)
+            .frame(height: 60)
+    }
+}
+
+/// Slim full-width bar above the bottom row: switches to the next keyboard.
+struct NextKeyboardBar: View {
+    @ObservedObject var model: KeyboardModel
+    var body: some View {
+        Button { model.nextKeyboard() } label: {
+            Image(systemName: "globe")
+                .font(.system(size: 11, weight: .semibold))
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .foregroundStyle(Palette.muted)
+                .background(Palette.key, in: Capsule())
+                .contentShape(Rectangle())
         }
+        .buttonStyle(PressStyle())
+        .frame(height: 18)
+        .accessibilityLabel("Next keyboard")
     }
 }
 

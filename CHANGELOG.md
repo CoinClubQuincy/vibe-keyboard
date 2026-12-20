@@ -6,7 +6,7 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ### Added
 - Emoji keyboard with recents and eight categories.
-- Bottom row is five equal buttons: Nav, Edit, Dictate (center), Keys, Emoji. A slim globe bar above Dictate switches to the next keyboard.
+- Bottom row is five equal buttons: Nav, Edit, Dictate (center), Keys, Emoji. A slim full-width globe bar above the row switches to the next keyboard.
 - Continuous integration: tests and unsigned Debug and Release builds on every push and pull request.
 - Contributing guide, security policy and issue templates.
 
