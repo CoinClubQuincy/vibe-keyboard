@@ -1,0 +1,30 @@
+name: Bug report
+description: Something doesn't work as described.
+labels: [bug]
+body:
+  - type: input
+    id: device
+    attributes:
+      label: Device and iOS version
+      placeholder: e.g. iPhone 17, iOS 27.2
+    validations:
+      required: true
+  - type: input
+    id: host
+    attributes:
+      label: App you were typing in
+      placeholder: e.g. Notes, Messages, a terminal app
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [Dictation, Edit, Nav, Keys, Foldable layout, Setup or permissions, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Steps to reproduce help a lot. For dictation, include the output style. Please don't paste private dictated text.
+    validations:
+      required: true

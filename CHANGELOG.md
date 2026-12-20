@@ -1,0 +1,30 @@
+# Changelog
+
+All notable changes to this project are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+- Continuous integration: tests and unsigned Debug and Release builds on every push and pull request.
+- Contributing guide, security policy and issue templates.
+
+### Fixed
+- README now states the real requirement: Xcode 27.1 or later.
+
+## [1.0.1] - 2026-12-20
+
+### Added
+- Dictation in any app, with live words in the text field, on-device recognition, push-to-talk and voice commands (*scratch that*, *press enter*).
+- Text cleanup: fillers, stutters, capitalization, spacing, and joining sentences across pauses. Code and Terminal styles turn spoken symbols into characters.
+- Your words: a personal vocabulary stored only on the device.
+- Edit drop-up: Cut, Copy, Paste, History, Copy all, Cut all, Delete word, Undo dictation.
+- Nav panel: terminal keys, arrows with a Shell switch, word and line movement.
+- Full keyboard, and split layouts for foldable phones.
+- Backup microphone in the container app, with automatic recovery after interruptions.
+- Debug-only acceptance metrics and screenshot gallery.
+
+### Changed
+- Signing identity moved to a gitignored `Config/Local.xcconfig`, so the repository is a clean template.
+
+[Unreleased]: https://github.com/CoinClubQuincy/vibe-coder-keyboard/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/CoinClubQuincy/vibe-coder-keyboard/releases/tag/v1.0.1

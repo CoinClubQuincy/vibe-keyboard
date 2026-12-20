@@ -1,5 +1,9 @@
 # Vibe Coder Keyboard
 
+[![CI](https://github.com/CoinClubQuincy/vibe-coder-keyboard/actions/workflows/ci.yml/badge.svg)](https://github.com/CoinClubQuincy/vibe-coder-keyboard/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![iOS 26+](https://img.shields.io/badge/iOS-26%2B-black.svg)
+
 A custom iOS keyboard for people who talk to their computers. It puts fast, private dictation one tap away in any app, with text cleanup that understands code and the shell, and a compact set of editing, cursor and terminal controls. The layout adapts to foldable phones, folded or open.
 
 <p align="center">
@@ -109,7 +113,7 @@ project.yml              XcodeGen project definition
 
 ## Build and install
 
-Requirements: Xcode 26 or later, iOS 26 or later on the device, [XcodeGen](https://github.com/yonaskolb/XcodeGen), and an Apple developer account for signing (a free account works for installing on your own phone).
+Requirements: Xcode 27.1 or later (the hinge API needs the iOS 27.1 SDK), iOS 26 or later on the device, [XcodeGen](https://github.com/yonaskolb/XcodeGen), and an Apple developer account for signing (a free account works for installing on your own phone).
 
 **1. Set your signing identity.** The repo has no team or bundle IDs of its own. Copy the example config and fill in yours:
 
@@ -203,6 +207,10 @@ done
 Version 1.0 is verified on a physical device (a foldable phone running iOS 27): dictation into other apps, Full Access and permission flows, the keyboard-to-app microphone hand-off, on-device recognition, and the screenshots above. In the first instrumented session, every recognized phrase was inserted and none were dropped. The latency targets in [Device acceptance](#device-acceptance) are instrumented but haven't been measured across enough sessions to report yet. Results will be published as they're collected.
 
 ---
+
+## Contributing
+
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md), and report security issues privately as described in [SECURITY.md](SECURITY.md). Changes are recorded in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
