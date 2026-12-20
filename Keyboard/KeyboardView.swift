@@ -15,6 +15,7 @@ private enum Palette {
 }
 
 /// Light key haptics. iOS only plays them for keyboards with Full Access.
+@MainActor
 enum Haptics {
     static var enabled = false
     private static let generator: UIImpactFeedbackGenerator = {
@@ -326,15 +327,32 @@ struct EditPanel: View {
                 RepeatKey(text: "Delete word", label: "Delete word") { model.deleteWord() }
                 KeyButton(text: "Undo dictation", label: "Undo last dictation") { model.undoDictation() }
             }
-            Text(model.status)
-                .font(.system(size: 11))
-                .foregroundStyle(Palette.muted)
-                .lineLimit(1)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal, 4)
-                .frame(height: 16)
+            HStack(spacing: 8) {
+                Text(model.status)
+                    .font(.system(size: 11))
+                    .foregroundStyle(Palette.muted)
+                    .lineLimit(1)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                // Output style: how dictated text is cleaned up.
+                Button { model.cycleStyle() } label: {
+                    HStack(spacing: 4) {
+                        Image(systemName: "textformat").font(.system(size: 11, weight: .semibold))
+                        Text("Style: \(model.style.rawValue)").font(.system(size: 12, weight: .semibold))
+                    }
+                    .padding(.horizontal, 10)
+                    .frame(height: 26)
+                    .background(Palette.key, in: Capsule())
+                    .overlay(Capsule().strokeBorder(Palette.accent.opacity(0.5), lineWidth: 1))
+                    .foregroundStyle(Palette.accent)
+                }
+                .buttonStyle(PressStyle())
+                .disabled(model.isListening || model.finishing)
+                .accessibilityLabel("Output style \(model.style.rawValue). Tap to change.")
+            }
+            .padding(.horizontal, 4)
+            .frame(height: 28)
         }
-        .frame(height: 120)
+        .frame(height: 132)
     }
 }
 

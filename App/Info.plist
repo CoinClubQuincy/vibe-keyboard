@@ -17,7 +17,7 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.0</string>
+	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
@@ -30,9 +30,9 @@
 		</dict>
 	</array>
 	<key>CFBundleVersion</key>
-	<string>1</string>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Enable the microphone for dictation, including a timed background session while using the keyboard.</string>
+	<string>The microphone is used while you dictate, and for the optional backup microphone that the keyboard can use.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>Your speech is turned into text for the field you are typing in.</string>
 	<key>UIBackgroundModes</key>

@@ -127,16 +127,16 @@ struct SetupView: View {
     private func refresh() {
         mic = AVAudioApplication.shared.recordPermission
         speech = SFSpeechRecognizer.authorizationStatus()
-        #if DEBUG
-        try? VoiceLink.write(["mic": mic == .granted, "speech": speech == .authorized], "permissions")
-        #endif
     }
 
-    private func requestPermissions(then done: (() -> Void)? = nil) {
-        AVAudioApplication.requestRecordPermission { _ in
-            SFSpeechRecognizer.requestAuthorization { _ in
-                DispatchQueue.main.async { refresh(); done?() }
+    private func requestPermissions(then done: (@MainActor () -> Void)? = nil) {
+        Task { @MainActor in
+            _ = await AVAudioApplication.requestRecordPermission()
+            _ = await withCheckedContinuation { continuation in
+                SFSpeechRecognizer.requestAuthorization { continuation.resume(returning: $0) }
             }
+            refresh()
+            done?()
         }
     }
 

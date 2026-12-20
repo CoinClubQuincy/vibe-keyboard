@@ -33,7 +33,8 @@ enum VoiceLink {
     }
     /// Diagnostic trace both sides append to (no transcript text).
     #if DEBUG
-    private static let stampFormat = ISO8601DateFormatter()
+    // ISO8601DateFormatter is thread-safe.
+    nonisolated(unsafe) private static let stampFormat = ISO8601DateFormatter()
     #endif
 
     /// Debug builds only; release builds compile this to nothing.

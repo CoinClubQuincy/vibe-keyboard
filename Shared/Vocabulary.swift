@@ -15,7 +15,8 @@ enum Vocabulary {
     ]
 
     private static let key = "vocabulary.learned"
-    private static let store = (AppGroup.id.isEmpty ? nil : UserDefaults(suiteName: AppGroup.id)) ?? .standard
+    // UserDefaults is thread-safe.
+    nonisolated(unsafe) private static let store = (AppGroup.id.isEmpty ? nil : UserDefaults(suiteName: AppGroup.id)) ?? .standard
 
     /// Words you added with Teach or in the app.
     static var learned: [String] {

@@ -17,12 +17,10 @@ final class KeyboardModel: ObservableObject {
     @Published var shifted = false
     @Published var symbols = false
     @Published var clips: [Clip] = []
-    @Published var lowConfidence = false
 
     var onHeightChange: ((CGFloat) -> Void)?
 
     private let dictation = VoiceClient()
-    private var anchor: InsertionAnchor?
     private var lastAnchor: InsertionAnchor?
     private var preview = ""
     /// Live words shown in the text field as marked text until they are final.
@@ -114,7 +112,7 @@ final class KeyboardModel: ObservableObject {
         switch panel {
         case .none: return base
         case .clipboard: return base + (isWide ? 124 : 96)
-        case .edit: return base + 128
+        case .edit: return base + 140
         case .nav: return base + 164
         case .keys: return base + 4 * 50 + 8
         }
@@ -206,7 +204,6 @@ final class KeyboardModel: ObservableObject {
     func keyboardWillDisappear() {
         if isListening { stopDictation() }
         if !marked.isEmpty { commit(preview); preview = "" }
-        anchor = nil
         lastAnchor = nil
     }
 
@@ -219,9 +216,6 @@ final class KeyboardModel: ObservableObject {
     }
 
     func startDictation() {
-        #if DEBUG
-        if hasFullAccess { try? VoiceLink.write(["host": VoiceLink.ready, "busy": finishing], "tap") }
-        #endif
         VoiceLink.trace("dictate tap fullAccess=\(hasFullAccess) appReady=\(VoiceLink.ready) listening=\(isListening) finishing=\(finishing)")
         guard !isListening, !finishing else { return }
         guard hasFullAccess else {
@@ -284,7 +278,6 @@ final class KeyboardModel: ObservableObject {
         } else {
             segmentPrefix = ""
         }
-        anchor = proxy.map(InsertionAnchor.init)
     }
 
     private func handle(text: String, isFinal: Bool) {

@@ -2,7 +2,7 @@ import Foundation
 
 // The fake audio engine fails if the keyboard bypasses the ready host.
 struct DictationError: Error { init(_ message: String) {} }
-final class DictationEngine {
+@MainActor final class DictationEngine {
     struct Options { let vocabulary: [String]; let addsPunctuation: Bool }
     var onInterruption: (() -> Void)?
     var speechOnset: Date? = nil

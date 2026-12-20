@@ -54,10 +54,8 @@ final class VoiceClient {
         stopping = nil
         acknowledged = false
         timer = Timer.scheduledTimer(withTimeInterval: 0.05, repeats: true) { [weak self] timer in
-            MainActor.assumeIsolated {
-                guard let self else { timer.invalidate(); return }
-                self.tick()
-            }
+            guard let self else { timer.invalidate(); return }
+            MainActor.assumeIsolated { self.tick() }
         }
     }
 

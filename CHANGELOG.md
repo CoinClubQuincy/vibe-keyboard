@@ -8,7 +8,12 @@ All notable changes to this project are listed here. The format follows [Keep a 
 - Continuous integration: tests and unsigned Debug and Release builds on every push and pull request.
 - Contributing guide, security policy and issue templates.
 
+### Fixed
+- The output style can be changed again, with **Style** in the Edit drop-up. The control was lost when the top row was removed.
+
 ### Changed
+- Swift 6 language mode with complete concurrency checking.
+- Permission requests use async APIs. Leftover debug-only state files were removed.
 - Builds with Xcode 26 or later. Following the hinge needs the iOS 27.1 SDK; older SDKs fall back to width-based layouts.
 
 ## [1.0.1] - 2026-12-20

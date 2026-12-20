@@ -3,6 +3,7 @@
 [![CI](https://github.com/CoinClubQuincy/vibe-coder-keyboard/actions/workflows/ci.yml/badge.svg)](https://github.com/CoinClubQuincy/vibe-coder-keyboard/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![iOS 26+](https://img.shields.io/badge/iOS-26%2B-black.svg)
+![Swift 6](https://img.shields.io/badge/Swift-6-orange.svg)
 
 A custom iOS keyboard for people who talk to their computers. It puts fast, private dictation one tap away in any app, with text cleanup that understands code and the shell, and a compact set of editing, cursor and terminal controls. The layout adapts to foldable phones, folded or open.
 
@@ -28,6 +29,7 @@ The keyboard ships as an extension inside a small container app. The app handles
   - **Natural / Message:** removes filler words (*um*, *uh*), collapses stutters, fixes "i" to "I", capitalizes sentences and tidies spacing. A pause followed by *and*, *but*, *so* or *because* continues the same sentence instead of starting a new one.
   - **Code / Terminal:** spoken symbols become characters ("dash dash help" → `--help`, "tilde slash code" → `~/code`).
   - **Verbatim:** exactly what was recognized.
+- Choose the output style with **Style** in the Edit drop-up.
 - Voice commands: *scratch that* removes the last dictated phrase, *press enter* inserts a new line.
 - **Your words:** a list of names and terms that recognition favors, stored only on the phone. Edit it in the app, or select a word while typing and tap **Teach** in Nav. The built-in list covers common developer vocabulary.
 

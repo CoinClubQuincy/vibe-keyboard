@@ -12,7 +12,7 @@ final class FakeField: UITextDocumentProxy {
 }
 
 var failures = 0
-func check(_ name: String, _ got: String, _ want: String) {
+@MainActor func check(_ name: String, _ got: String, _ want: String) {
     if got == want { print("PASS \(name)") } else { failures += 1; print("FAIL \(name)\n  got:  \(got.debugDescription)\n  want: \(want.debugDescription)") }
 }
 
