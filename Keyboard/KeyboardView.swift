@@ -31,9 +31,11 @@ enum Haptics {
 
 struct KeyboardView: View {
     @ObservedObject var model: KeyboardModel
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         VStack(spacing: 8) {
+            Group {
             switch model.panel {
             case .none: EmptyView()
             case .clipboard: ClipboardPanel(model: model)
@@ -50,34 +52,37 @@ struct KeyboardView: View {
             case .emoji:
                 EmojiPanel(model: model)
             }
+            }
+            .transition(.opacity)
             if model.isSplit { splitRail } else { rail }
         }
         .padding(.horizontal, 6)
         .padding(.top, 8)
         .padding(.bottom, 10)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        // Anchor to the bottom: the row stays put and panels grow upward.
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
         .background(Palette.ground)
-        .animation(.easeOut(duration: 0.14), value: model.panel)
+        .animation(reduceMotion ? nil : .smooth(duration: 0.22), value: model.panel)
         .foregroundStyle(Palette.text)
     }
 
     /// Five equal buttons: Nav and Edit on the left, Dictate in the middle,
     /// Keys and Emoji on the right.
     private var rail: some View {
-        HStack(spacing: 5) {
+        HStack(alignment: .bottom, spacing: 5) {
             navButton
             editButton
             DictateButton(model: model)
             keysButton
             emojiButton
         }
-        .frame(height: 60)
+        .frame(height: 82)
     }
 
     /// Half-folded and unfolded: the same order, split under each thumb.
     private var splitRail: some View {
         let key: CGFloat = model.isWide ? 72 : 62
-        return HStack(spacing: 6) {
+        return HStack(alignment: .bottom, spacing: 6) {
             navButton.frame(width: key)
             editButton.frame(width: key)
             Spacer(minLength: 12)
@@ -86,20 +91,24 @@ struct KeyboardView: View {
             keysButton.frame(width: key)
             emojiButton.frame(width: key)
         }
-        .frame(height: 60)
+        .frame(height: 82)
     }
 
     private var navButton: some View {
         RailButton(icon: "dpad", title: "Nav", on: model.panel == .nav) { model.toggle(.nav) }
+        .frame(height: 60)
     }
     private var editButton: some View {
         RailButton(icon: "scissors", title: "Edit", on: model.panel == .edit || model.panel == .clipboard) { model.toggle(.edit) }
+        .frame(height: 60)
     }
     private var keysButton: some View {
         RailButton(icon: "keyboard", title: "Keys", on: model.panel == .keys) { model.toggle(.keys) }
+        .frame(height: 60)
     }
     private var emojiButton: some View {
         RailButton(icon: "face.smiling", title: "Emoji", on: model.panel == .emoji) { model.toggle(.emoji) }
+        .frame(height: 60)
     }
 }
 
@@ -124,9 +133,6 @@ struct SplitKeysPanel: View {
                     .padding(.leading, i == 1 ? keyW * 0.3 : 0)
                 }
                 HStack(spacing: 5) {
-                    if model.needsGlobe {
-                        KeyButton(systemImage: "globe", label: "Next keyboard", width: keyW) { model.nextKeyboard() }
-                    }
                     KeyButton(text: model.symbols ? "ABC" : "123", label: "Switch symbols", width: keyW * 1.3) { model.symbols.toggle() }
                     KeyButton(text: "space", label: "Space", width: keyW * 3.3) { model.insert(" ") }
                 }
@@ -162,11 +168,25 @@ struct SplitKeysPanel: View {
 
 // MARK: - Dictate: tap to toggle, hold for push-to-talk
 
+/// Dictate, with a slim "next keyboard" bar above it.
 struct DictateButton: View {
     @ObservedObject var model: KeyboardModel
     var body: some View {
-        MicControl(model: model)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        VStack(spacing: 4) {
+            Button { model.nextKeyboard() } label: {
+                Image(systemName: "globe")
+                    .font(.system(size: 11, weight: .semibold))
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .foregroundStyle(Palette.muted)
+                    .background(Palette.key, in: Capsule())
+            }
+            .buttonStyle(PressStyle())
+            .frame(height: 18)
+            .accessibilityLabel("Next keyboard")
+            MicControl(model: model)
+                .frame(maxWidth: .infinity)
+                .frame(height: 60)
+        }
     }
 }
 
@@ -453,9 +473,6 @@ struct EmojiPanel: View {
             }
             .frame(height: 4 * 38 + 3 * 4)
             HStack(spacing: 4) {
-                if model.needsGlobe {
-                    KeyButton(systemImage: "globe", label: "Next keyboard", width: 40) { model.nextKeyboard() }
-                }
                 ForEach(Self.categories.indices, id: \.self) { i in
                     Button { category = i } label: {
                         Image(systemName: Self.categories[i].icon)
@@ -503,9 +520,6 @@ struct KeysPanel: View {
                 .padding(.horizontal, i == 1 && !model.symbols ? 16 : 0)
             }
             HStack(spacing: 5) {
-                if model.needsGlobe {
-                    KeyButton(systemImage: "globe", label: "Next keyboard", width: 44) { model.nextKeyboard() }
-                }
                 KeyButton(text: model.symbols ? "ABC" : "123", label: "Switch symbols", width: 52) { model.symbols.toggle() }
                 KeyButton(text: "space", label: "Space") { model.insert(" ") }
                 KeyButton(text: ".", label: "Period", width: 44) { model.insert(".") }

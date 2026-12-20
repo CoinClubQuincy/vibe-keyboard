@@ -108,7 +108,7 @@ final class KeyboardModel: ObservableObject {
     }
 
     var preferredHeight: CGFloat {
-        let base: CGFloat = 78
+        let base: CGFloat = 100
         switch panel {
         case .none: return base
         case .clipboard: return base + (isWide ? 124 : 96)
@@ -127,7 +127,6 @@ final class KeyboardModel: ObservableObject {
     #else
     var hasFullAccess: Bool { controller?.hasFullAccess ?? false }
     #endif
-    var needsGlobe: Bool { controller?.needsInputModeSwitchKey ?? false }
     // MARK: Lifecycle
 
     func keyboardWillAppear() {

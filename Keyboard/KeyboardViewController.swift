@@ -27,8 +27,18 @@ final class KeyboardViewController: UIInputViewController {
         h.priority = UILayoutPriority(999)
         h.isActive = true
         heightConstraint = h
+        // Glide between heights so the host app and the bottom row don't jump.
         model.onHeightChange = { [weak self] value in
-            self?.heightConstraint?.constant = value
+            guard let self, let constraint = self.heightConstraint, constraint.constant != value else { return }
+            guard self.view.window != nil, !UIAccessibility.isReduceMotionEnabled else {
+                constraint.constant = value
+                return
+            }
+            UIView.animate(withDuration: 0.22, delay: 0, usingSpringWithDamping: 1, initialSpringVelocity: 0,
+                           options: [.beginFromCurrentState, .allowUserInteraction]) {
+                constraint.constant = value
+                (self.view.superview ?? self.view).layoutIfNeeded()
+            }
         }
 
         // Foldable posture: follow the hinge when iOS reports it to the keyboard.
