@@ -43,7 +43,9 @@ final class DictationEngine {
             releaseAudio()
             throw DictationError("Microphone unavailable.")
         }
-        input.installTap(onBus: 0, bufferSize: 1024, format: format) { [box] buffer, _ in
+        // Runs on the realtime audio thread, never the main actor. @Sendable keeps
+        // Swift 6 from inserting a main-actor check that traps on the first buffer.
+        input.installTap(onBus: 0, bufferSize: 1024, format: format) { @Sendable [box] buffer, _ in
             box.append(buffer)
         }
         do { try audio.start() } catch { releaseAudio(); throw error }
@@ -110,11 +112,13 @@ final class DictationEngine {
         request.requiresOnDeviceRecognition = recognizer?.supportsOnDeviceRecognition == true
         partial = ""
         box.set(request)
-        task = recognizer?.recognitionTask(with: request) { [weak self] result, error in
+        let requestID = ObjectIdentifier(request)
+        // Results arrive on the recognizer's queue; hop to the main actor below.
+        task = recognizer?.recognitionTask(with: request) { @Sendable [weak self] result, error in
             let text = result?.bestTranscription.formattedString
             let final = result?.isFinal == true
             DispatchQueue.main.async {
-                guard let self, self.box.current === request else { return }
+                guard let self, self.box.current.map(ObjectIdentifier.init) == requestID else { return }
                 if let text, !text.isEmpty {
                     self.partial = text
                     if !final {

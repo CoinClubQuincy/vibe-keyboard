@@ -168,14 +168,21 @@ final class KeyboardModel: ObservableObject {
         VoiceLink.trace("host app: \(host ?? "unknown")")
         if let host { parts.queryItems = [URLQueryItem(name: "return", value: host)] }
         guard let url = parts.url else { return }
+        // Only UIApplication's openURL:options:completionHandler: takes a dictionary of
+        // options. UIWindowScene has a method with the same name that expects a
+        // UISceneOpenExternalURLOptions object; sending it a dictionary crashes the
+        // keyboard, and iOS falls back to the system keyboard.
         let selector = NSSelectorFromString("openURL:options:completionHandler:")
         var responder: UIResponder? = controller
         while let current = responder {
-            if current.responds(to: selector), let imp = current.method(for: selector) {
+            if current is UIApplication, current.responds(to: selector), let imp = current.method(for: selector) {
                 typealias Open = @convention(c) (AnyObject, Selector, NSURL, NSDictionary,
                                                  (@convention(block) (Bool) -> Void)?) -> Void
-                VoiceLink.trace("openApp via \(type(of: current))")
-                unsafeBitCast(imp, to: Open.self)(current, selector, url as NSURL, NSDictionary(), nil)
+                VoiceLink.trace("openApp via UIApplication")
+                let done: @convention(block) @Sendable (Bool) -> Void = { opened in
+                    VoiceLink.trace("openApp opened=\(opened)")
+                }
+                unsafeBitCast(imp, to: Open.self)(current, selector, url as NSURL, NSDictionary(), done)
                 status = "Opening Vibe Coder…"
                 return
             }

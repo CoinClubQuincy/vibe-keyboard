@@ -133,7 +133,7 @@ struct SetupView: View {
         Task { @MainActor in
             _ = await AVAudioApplication.requestRecordPermission()
             _ = await withCheckedContinuation { continuation in
-                SFSpeechRecognizer.requestAuthorization { continuation.resume(returning: $0) }
+                SFSpeechRecognizer.requestAuthorization { @Sendable in continuation.resume(returning: $0) }
             }
             refresh()
             done?()

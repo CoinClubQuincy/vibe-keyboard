@@ -11,6 +11,8 @@ All notable changes to this project are listed here. The format follows [Keep a 
 - Contributing guide, security policy and issue templates.
 
 ### Fixed
+- The app no longer crashes when the microphone turns on. Audio and speech callbacks run off the main thread and are now marked for Swift 6.
+- Dictate no longer crashes the keyboard when it opens the app to turn the microphone on.
 - The output style can be changed again, with **Style** in the Edit drop-up. The control was lost when the top row was removed.
 
 ### Changed
