@@ -32,6 +32,7 @@ final class KeyboardViewController: UIInputViewController {
         }
 
         // Foldable posture: follow the hinge when iOS reports it to the keyboard.
+        #if HAS_HINGE_API
         if #available(iOS 27.1, *) {
             let hinge = UIHingeInteraction { [weak self] _, update in
                 guard let self else { return }
@@ -48,6 +49,7 @@ final class KeyboardViewController: UIInputViewController {
             }
             view.addInteraction(hinge)
         }
+        #endif
     }
 
     override func viewDidLayoutSubviews() {

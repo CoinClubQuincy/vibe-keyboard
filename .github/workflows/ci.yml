@@ -17,7 +17,7 @@ jobs:
     name: Tests (macOS)
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Run text pipeline and voice protocol tests
         run: sh Tests/run.sh
 
@@ -25,32 +25,19 @@ jobs:
     name: Build (iOS, unsigned)
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Select the newest Xcode
-        id: xcode
         run: |
-          latest=$(ls -d /Applications/Xcode_*.app 2>/dev/null | sort -V | tail -1)
-          echo "Using $latest"
-          sudo xcode-select -s "$latest"
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)"
           xcodebuild -version
-          sdk=$(xcrun --sdk iphoneos --show-sdk-version)
-          echo "iOS SDK $sdk"
-          # The hinge API needs the iOS 27.1 SDK.
-          if [ "$(printf '%s\n27.1\n' "$sdk" | sort -V | head -1)" = "27.1" ]; then
-            echo "supported=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "::notice::iOS SDK $sdk is older than 27.1; skipping the iOS build on this runner."
-            echo "supported=false" >> "$GITHUB_OUTPUT"
-          fi
+          echo "iOS SDK $(xcrun --sdk iphoneos --show-sdk-version)"
       - name: Install XcodeGen
-        if: steps.xcode.outputs.supported == 'true'
         run: brew install xcodegen
       - name: Generate and build (Debug and Release)
-        if: steps.xcode.outputs.supported == 'true'
         run: |
           xcodegen generate
           for config in Debug Release; do
             xcodebuild -project VibeCoderKeyboard.xcodeproj -scheme VibeCoderKeyboard \
               -configuration "$config" -destination 'generic/platform=iOS' \
-              CODE_SIGNING_ALLOWED=NO build | tail -5
+              CODE_SIGNING_ALLOWED=NO build -quiet
           done

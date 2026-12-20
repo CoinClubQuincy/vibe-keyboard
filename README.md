@@ -113,7 +113,7 @@ project.yml              XcodeGen project definition
 
 ## Build and install
 
-Requirements: Xcode 27.1 or later (the hinge API needs the iOS 27.1 SDK), iOS 26 or later on the device, [XcodeGen](https://github.com/yonaskolb/XcodeGen), and an Apple developer account for signing (a free account works for installing on your own phone).
+Requirements: Xcode 26 or later (Xcode 27.1 or later to follow the hinge on foldables; older versions choose layouts from width), iOS 26 or later on the device, [XcodeGen](https://github.com/yonaskolb/XcodeGen), and an Apple developer account for signing (a free account works for installing on your own phone).
 
 **1. Set your signing identity.** The repo has no team or bundle IDs of its own. Copy the example config and fill in yours:
 

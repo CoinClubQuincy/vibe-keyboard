@@ -6,4 +6,31 @@
 DEVELOPMENT_TEAM =
 BUNDLE_ID_PREFIX = com.example
 
+// The hinge API (UIHingeInteraction) needs the iOS 27.1 SDK or newer. Older Xcode
+// versions build without it and choose layouts from the keyboard width alone.
+HINGE_API[sdk=iphoneos27.1*] = HAS_HINGE_API
+HINGE_API[sdk=iphoneos27.2*] = HAS_HINGE_API
+HINGE_API[sdk=iphoneos27.3*] = HAS_HINGE_API
+HINGE_API[sdk=iphoneos27.4*] = HAS_HINGE_API
+HINGE_API[sdk=iphoneos27.5*] = HAS_HINGE_API
+HINGE_API[sdk=iphoneos27.6*] = HAS_HINGE_API
+HINGE_API[sdk=iphoneos27.7*] = HAS_HINGE_API
+HINGE_API[sdk=iphoneos27.8*] = HAS_HINGE_API
+HINGE_API[sdk=iphoneos27.9*] = HAS_HINGE_API
+HINGE_API[sdk=iphoneos28*] = HAS_HINGE_API
+HINGE_API[sdk=iphoneos29*] = HAS_HINGE_API
+HINGE_API[sdk=iphoneos3*] = HAS_HINGE_API
+HINGE_API[sdk=iphonesimulator27.1*] = HAS_HINGE_API
+HINGE_API[sdk=iphonesimulator27.2*] = HAS_HINGE_API
+HINGE_API[sdk=iphonesimulator27.3*] = HAS_HINGE_API
+HINGE_API[sdk=iphonesimulator27.4*] = HAS_HINGE_API
+HINGE_API[sdk=iphonesimulator27.5*] = HAS_HINGE_API
+HINGE_API[sdk=iphonesimulator27.6*] = HAS_HINGE_API
+HINGE_API[sdk=iphonesimulator27.7*] = HAS_HINGE_API
+HINGE_API[sdk=iphonesimulator27.8*] = HAS_HINGE_API
+HINGE_API[sdk=iphonesimulator27.9*] = HAS_HINGE_API
+HINGE_API[sdk=iphonesimulator28*] = HAS_HINGE_API
+HINGE_API[sdk=iphonesimulator29*] = HAS_HINGE_API
+HINGE_API[sdk=iphonesimulator3*] = HAS_HINGE_API
+
 #include? "Local.xcconfig"

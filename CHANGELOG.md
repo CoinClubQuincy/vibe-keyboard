@@ -8,8 +8,8 @@ All notable changes to this project are listed here. The format follows [Keep a 
 - Continuous integration: tests and unsigned Debug and Release builds on every push and pull request.
 - Contributing guide, security policy and issue templates.
 
-### Fixed
-- README now states the real requirement: Xcode 27.1 or later.
+### Changed
+- Builds with Xcode 26 or later. Following the hinge needs the iOS 27.1 SDK; older SDKs fall back to width-based layouts.
 
 ## [1.0.1] - 2026-12-20
 

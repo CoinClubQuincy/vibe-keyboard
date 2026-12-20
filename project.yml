@@ -74,3 +74,4 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_ID_PREFIX).vibecoderkeyboard.keys
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) $(HINGE_API)
