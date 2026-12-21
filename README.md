@@ -1,6 +1,6 @@
 # Vibe Coder Keyboard
 
-[![CI](https://github.com/CoinClubQuincy/vibe-coder-keyboard/actions/workflows/ci.yml/badge.svg)](https://github.com/CoinClubQuincy/vibe-coder-keyboard/actions/workflows/ci.yml)
+[![CI](https://github.com/CoinClubQuincy/vibe-keyboard/actions/workflows/ci.yml/badge.svg)](https://github.com/CoinClubQuincy/vibe-keyboard/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![iOS 26+](https://img.shields.io/badge/iOS-26%2B-black.svg)
 ![Swift 6](https://img.shields.io/badge/Swift-6-orange.svg)
